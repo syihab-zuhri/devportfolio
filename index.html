@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>DevPortfolio v1.0 | Full-Stack Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-container": "#556d00",
+            "error": "#ffb4ab",
+            "tertiary-fixed": "#e9ddff",
+            "surface-container-highest": "#353436",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#161e00",
+            "primary-fixed-dim": "#abd600",
+            "on-secondary-container": "#00616d",
+            "background": "#131314",
+            "secondary-container": "#00e3fd",
+            "primary-fixed": "#c3f400",
+            "tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#3c4d00",
+            "surface-container-lowest": "#0e0e0f",
+            "on-primary": "#283500",
+            "surface": "#131314",
+            "on-secondary-fixed-variant": "#004f58",
+            "on-secondary-fixed": "#001f24",
+            "inverse-surface": "#e5e2e3",
+            "surface-container": "#201f20",
+            "outline": "#8e9379",
+            "on-tertiary-fixed": "#23005b",
+            "inverse-primary": "#506600",
+            "primary-container": "#c3f400",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#5700c9",
+            "outline-variant": "#444933",
+            "on-tertiary-container": "#7829ff",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-low": "#1c1b1c",
+            "surface-bright": "#3a393a",
+            "inverse-on-surface": "#313031",
+            "primary": "#ffffff",
+            "secondary": "#bdf4ff",
+            "tertiary-container": "#e9ddff",
+            "on-surface": "#e5e2e3",
+            "tertiary-fixed-dim": "#d1bcff",
+            "surface-variant": "#353436",
+            "on-tertiary": "#3c0090",
+            "on-secondary": "#00363d",
+            "on-background": "#e5e2e3",
+            "surface-dim": "#131314",
+            "on-surface-variant": "#c4c9ac",
+            "on-error": "#690005",
+            "surface-container-high": "#2a2a2b",
+            "surface-tint": "#abd600"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            "stack-lg": "48px",
+            "stack-md": "24px",
+            "stack-sm": "12px",
+            "stack-xs": "4px",
+            "base": "8px",
+            "margin-desktop": "64px",
+            "stack-xl": "80px",
+            "container-max": "1280px",
+            "gutter": "24px",
+            "margin-mobile": "20px"
+          },
+          fontFamily: {
+            "headline-xl": ["Hanken Grotesk"],
+            "body-md": ["Hanken Grotesk"],
+            "headline-lg": ["Hanken Grotesk"],
+            "body-lg": ["Hanken Grotesk"],
+            "headline-lg-mobile": ["Hanken Grotesk"],
+            "code-md": ["JetBrains Mono"],
+            "headline-md": ["Hanken Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-xl-mobile": ["Hanken Grotesk"]
+          },
+          fontSize: {
+            "headline-xl": ["64px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "800" }],
+            "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+            "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            "headline-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+            "code-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "1.2", letterSpacing: "0.1em", fontWeight: "600" }],
+            "headline-xl-mobile": ["40px", { lineHeight: "1.1", fontWeight: "800" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #020203;
+      color: #e5e2e3;
+    }
+    .cyber-glow {
+      filter: drop-shadow(0 0 15px rgba(204, 255, 0, 0.2));
+    }
+    .window-control {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #020203; }
+    ::-webkit-scrollbar-thumb { background: #1F1F23; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3c4d00; }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">
+        DevPortfolio v1.0
+      </div>
+      <div class="hidden md:flex gap-stack-md items-center nav-links">
+        <a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="#home" data-section="home">Home</a>
+        <a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="#about" data-section="about">About</a>
+                <a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="#skills" data-section="skills">Skills</a>
+        <a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="#projects" data-section="projects">Projects</a>
+        <a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="#contact" data-section="contact">Contact</a>
+        <button class="ml-stack-sm bg-[#CCFF00] text-[#0A0A0B] px-stack-md py-stack-xs rounded-lg font-label-sm text-label-sm hover:scale-95 transition-transform cyber-glow">
+          Hire Me
+        </button>
+      </div>
+      <div class="flex md:hidden gap-stack-sm">
+        <span class="material-symbols-outlined text-primary">terminal</span>
+        <span class="material-symbols-outlined text-primary">code</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+
+    <!-- ========== HERO ========== -->
+    <section class="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden px-margin-mobile md:px-margin-desktop" id="home">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <div class="h-full w-full" style="background-image: radial-gradient(circle, #3c4d00 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+      <div class="max-w-container-max w-full grid grid-cols-1 md:grid-cols-2 gap-stack-xl items-center z-10">
+        <div class="order-2 md:order-1">
+          <div class="inline-flex items-center gap-base px-stack-sm py-stack-xs border border-secondary-container bg-secondary-container/10 rounded-full mb-stack-md">
+            <span class="material-symbols-outlined text-secondary-container text-[14px]">bolt</span>
+            <span class="font-label-sm text-label-sm text-secondary-container">AVAILABLE FOR COLLABORATION</span>
+          </div>
+          <h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary mb-stack-sm">
+            Building the Future, <br /><span class="text-secondary-container">One Line</span> at a Time.
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-stack-lg">
+            Full-stack Developer &amp; Tech Enthusiast specialized in high-performance digital architectures and elegant system designs.
+          </p>
+          <div class="flex flex-wrap gap-stack-md">
+            <button class="bg-[#CCFF00] text-[#0A0A0B] px-stack-xl py-4 rounded-lg font-headline-md text-headline-md cyber-glow hover:scale-95 transition-transform">
+              View Work
+            </button>
+            <button class="border border-[#00E5FF] text-[#00E5FF] px-stack-xl py-4 rounded-lg font-code-md text-code-md flex items-center gap-base hover:bg-secondary-container/10 transition-colors">
+              <span class="opacity-50">&gt;</span> git clone projects.git
+            </button>
+          </div>
+        </div>
+        <div class="order-1 md:order-2 flex justify-center relative">
+          <div class="relative w-full max-w-md aspect-[3/4] rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low group">
+            <img
+              alt="Developer Portrait"
+              class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGv4CX7zNbcnEezLgH0WMKbGRjbRg2ax1fHUCmQqD-GmUrAGM20GxOIc1ELKpzlRFr387hvRi6tksEGEAbJy3OsisuIO6Y7xZ3ONOyHrqQ9S4vCZmKTlWLnwwn5bM7YHD77y6LF7-jd7AWi_Px710K0wguVQLocQ7Ji-sAGCA6WPXiWYpV0ekDKhhIAhRxyOUX7jxhEckRxyNy-UITZcUVx5MrPY8qpFgtYvaakG9Y8PpbKiHtrzdhgfp8UoUKbuCLNnCfjw2RyvrB"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#020203] via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 font-code-md text-code-md text-secondary-container">
+              <span class="opacity-50">// 0x7F4B2A...</span>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-[#CCFF00] rounded-tr-xl"></div>
+          <div class="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-[#00E5FF] rounded-bl-xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="py-stack-xl bg-surface-container-lowest px-margin-mobile md:px-margin-desktop" id="about">
+      <div class="max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row gap-stack-xl">
+          <div class="md:w-1/3">
+            <h2 class="font-headline-lg text-headline-lg text-primary sticky top-24">
+              Decoding the <br /><span class="text-secondary-container">Developer</span> Behind the Screen
+            </h2>
+          </div>
+          <div class="md:w-2/3">
+            <p class="font-body-lg text-body-lg text-on-surface mb-stack-md leading-relaxed">
+              My journey began with a simple "Hello World" and evolved into a deep-seated passion for architectural integrity and algorithmic efficiency. I believe coding isn't just about syntax; it's about translating complex human problems into seamless digital realities.
+            </p>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg">
+              Whether I'm optimizing database queries or crafting pixel-perfect interfaces, my focus remains constant: precision, performance, and scalability. I thrive in the space where logic meets creativity, pushing the boundaries of what's possible in the browser and beyond.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-stack-md">
+              <div class="p-stack-md border border-outline-variant rounded-lg bg-surface-container hover:border-secondary-container transition-colors stat-card">
+                <span class="font-headline-md text-headline-md text-secondary-container block counter" data-target="2" data-suffix="+">0</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Years Experience</span>
+              </div>
+              <div class="p-stack-md border border-outline-variant rounded-lg bg-surface-container hover:border-primary-fixed-dim transition-colors stat-card">
+                <span class="font-headline-md text-headline-md text-primary-fixed-dim block counter" data-target="8" data-suffix="+">0</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Projects Shipped</span>
+              </div>
+              <div class="p-stack-md border border-outline-variant rounded-lg bg-surface-container hover:border-error transition-colors stat-card">
+                <span class="font-headline-md text-headline-md text-error block counter" data-target="100000" data-suffix="+" data-format="compact">0</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Lines of Code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS (Terminal Style) ========== -->
+    <section class="py-stack-xl px-margin-mobile md:px-margin-desktop" id="skills">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-stack-lg text-center">
+          <h2 class="font-headline-lg text-headline-lg text-primary">Technical <span class="text-primary-fixed-dim">Stack</span></h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Execute the environment setup to view expertise.</p>
+        </div>
+        <div class="bg-[#050506] rounded-xl border border-[#1F1F23] overflow-hidden shadow-2xl">
+          <div class="bg-[#0F0F12] px-stack-md py-stack-sm flex items-center justify-between border-b border-[#1F1F23]">
+            <div class="flex gap-2">
+              <div class="window-control bg-[#FF5F56]"></div>
+              <div class="window-control bg-[#FFBD2E]"></div>
+              <div class="window-control bg-[#27C93F]"></div>
+            </div>
+            <div class="font-code-md text-code-md text-on-surface-variant opacity-60">zsh — 80x24</div>
+            <div class="w-12"></div>
+          </div>
+          <div class="p-stack-md md:p-stack-lg font-code-md text-code-md space-y-stack-md">
+            <div>
+              <span class="text-[#27C93F]">➜</span>
+              <span class="text-[#00E5FF]">~/portfolio</span>
+              <span class="text-on-surface">ls -R expertise/</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+              <div>
+                <h3 class="text-[#CCFF00] mb-base">expertise/frontend:</h3>
+                <ul class="space-y-base pl-stack-sm border-l border-outline-variant">
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> React.js &amp; Next.js</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Tailwind CSS &amp; Framer Motion</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> TypeScript / WebGL</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-[#CCFF00] mb-base">expertise/backend:</h3>
+                <ul class="space-y-base pl-stack-sm border-l border-outline-variant">
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Node.js / Express</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Python / FastAPI</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> PostgreSQL / MongoDB / Redis</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-[#CCFF00] mb-base">expertise/devops:</h3>
+                <ul class="space-y-base pl-stack-sm border-l border-outline-variant">
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Docker &amp; Kubernetes</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> AWS (EC2, S3, Lambda)</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> CI/CD (GitHub Actions)</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-[#CCFF00] mb-base">expertise/tools:</h3>
+                <ul class="space-y-base pl-stack-sm border-l border-outline-variant">
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Neovim / VS Code</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Figma (UI/UX Design)</li>
+                  <li class="flex items-center gap-base"><span class="text-secondary-container">●</span> Postman / Git</li>
+                </ul>
+              </div>
+            </div>
+            <div class="pt-stack-md flex items-center">
+              <span class="text-[#27C93F]">➜</span>
+              <span class="text-[#00E5FF]">~/portfolio</span>
+              <span class="animate-pulse bg-primary w-2 h-5 ml-2"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section class="py-stack-xl px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="projects">
+      <div class="max-w-container-max mx-auto">
+        <div class="flex justify-between items-end mb-stack-xl">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-primary">Selected <span class="text-secondary-container">Repositories</span></h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Production-grade builds and experimental prototypes.</p>
+          </div>
+          <a class="hidden md:block font-label-sm text-label-sm text-secondary-container hover:underline italic" href="#">view_all_on_github.sh</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+
+          <!-- Project 1 -->
+          <div class="group bg-[#0F0F12] border border-[#1F1F23] rounded-lg overflow-hidden flex flex-col hover:border-secondary-container transition-all duration-300">
+            <div class="bg-[#0F0F12] px-stack-sm py-2 flex items-center border-b border-[#1F1F23]">
+              <div class="flex gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FF5F56] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FFBD2E] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#27C93F] transition-colors"></div>
+              </div>
+            </div>
+            <div class="aspect-video w-full bg-surface-container-high overflow-hidden">
+              <img
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9BlZZyHyGUCGpj47C2rckvmjeI9tB3y8vTh5WgsBzCDXXpePZiYRtjH_CJCjkXSTpdRbXClF7dDDvXryxAGgIpfTv3ISSV4DZqEMktsmJpHahFc9wxeHGQ-TRuxDp24ckjImr20O2nh7TrDl5oX8uwg3lWUfwiYfv0Y6ztsA_SvRWkK62HH1ilaQnhV5VxwFH-BxnUIakYGclr3UjvBuQ3WfMF_SWhVj9VTlFHhueIcQaNlGUTM3k7Peve-jDnih4i9Px7kutE1YT"
+                alt="CryptoPulse Dash project"
+              />
+            </div>
+            <div class="p-stack-md flex-grow">
+              <h3 class="font-headline-md text-headline-md text-primary mb-stack-xs">CryptoPulse Dash</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Real-time cryptocurrency tracking platform with high-frequency data streaming and interactive trading charts.</p>
+              <div class="flex flex-wrap gap-stack-xs mt-auto">
+                <span class="px-2 py-0.5 border border-secondary-container/30 text-secondary-container font-label-sm text-[10px] rounded uppercase">Next.js</span>
+                <span class="px-2 py-0.5 border border-secondary-container/30 text-secondary-container font-label-sm text-[10px] rounded uppercase">Socket.io</span>
+                <span class="px-2 py-0.5 border border-secondary-container/30 text-secondary-container font-label-sm text-[10px] rounded uppercase">Redis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="group bg-[#0F0F12] border border-[#1F1F23] rounded-lg overflow-hidden flex flex-col hover:border-primary-fixed-dim transition-all duration-300">
+            <div class="bg-[#0F0F12] px-stack-sm py-2 flex items-center border-b border-[#1F1F23]">
+              <div class="flex gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FF5F56] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FFBD2E] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#27C93F] transition-colors"></div>
+              </div>
+            </div>
+            <div class="aspect-video w-full bg-surface-container-high overflow-hidden">
+              <img
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzOpiz2T-NIxXmCpEL2q8cHWzS-Prn1GYDe_UCxSHxAtZvqsJNIczwlr0ze5AqS-U0GmEAnUXrAzNljZiwRYC-BP7pKa0QR4kCkPX9patqLAAPqaGPiwmFZt41dShFykl1lnhYXjOwQ6uDiEvlGAkmJe1bX9gM-OJbvLr2TeaIitDFYqhwiW2oZ_PGbNcs90JjjKz0jgMpqxCRDIzTL-3VMLymvd42Venq5nzO7AhEDwKxv5qer6JeNxyBmjIV3HMYO6ZmzENzAEqf"
+                alt="Nebula CI Engine project"
+              />
+            </div>
+            <div class="p-stack-md flex-grow">
+              <h3 class="font-headline-md text-headline-md text-primary mb-stack-xs">Nebula CI Engine</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Custom container-orchestration engine optimized for serverless deployments and edge computing scalability.</p>
+              <div class="flex flex-wrap gap-stack-xs mt-auto">
+                <span class="px-2 py-0.5 border border-primary-fixed-dim/30 text-primary-fixed-dim font-label-sm text-[10px] rounded uppercase">Go</span>
+                <span class="px-2 py-0.5 border border-primary-fixed-dim/30 text-primary-fixed-dim font-label-sm text-[10px] rounded uppercase">Docker</span>
+                <span class="px-2 py-0.5 border border-primary-fixed-dim/30 text-primary-fixed-dim font-label-sm text-[10px] rounded uppercase">gRPC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="group bg-[#0F0F12] border border-[#1F1F23] rounded-lg overflow-hidden flex flex-col hover:border-error transition-all duration-300">
+            <div class="bg-[#0F0F12] px-stack-sm py-2 flex items-center border-b border-[#1F1F23]">
+              <div class="flex gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FF5F56] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#FFBD2E] transition-colors"></div>
+                <div class="w-2 h-2 rounded-full bg-[#1F1F23] group-hover:bg-[#27C93F] transition-colors"></div>
+              </div>
+            </div>
+            <div class="aspect-video w-full bg-surface-container-high overflow-hidden">
+              <img
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOJ7Ev8KrszXzadlYYFRZvc7O-WVCYvDR_OOQ2w_S38HHqSM5oH7CQIqJ-ikO7CZwWyHZV4lE2vX_6-nP_n8wjpMTx7oFi3US-20REDrafM8TFEP3X37PLGWzsAn_f922CWe8DRLDk6JWbKs6S2Vkcm_eHj3fZTPj5Bh6XHfe6Mht3av9QgSCK8ZZPW-4V_6ZuHSZO-QBzs6UMDiROSaMJXwSVe8wJ49vAyWC4rDmt1ox2qTRb0wuuhqNXfPCi7C8OJ6YK4gBPjbOl"
+                alt="Aether Analytics project"
+              />
+            </div>
+            <div class="p-stack-md flex-grow">
+              <h3 class="font-headline-md text-headline-md text-primary mb-stack-xs">Aether Analytics</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Big data visualization toolkit for neural network analysis and performance auditing in production environments.</p>
+              <div class="flex flex-wrap gap-stack-xs mt-auto">
+                <span class="px-2 py-0.5 border border-error/30 text-error font-label-sm text-[10px] rounded uppercase">Python</span>
+                <span class="px-2 py-0.5 border border-error/30 text-error font-label-sm text-[10px] rounded uppercase">D3.js</span>
+                <span class="px-2 py-0.5 border border-error/30 text-error font-label-sm text-[10px] rounded uppercase">TF.js</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="py-stack-xl px-margin-mobile md:px-margin-desktop overflow-hidden relative" id="contact">
+      <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-stack-lg">
+          <h2 class="font-headline-lg text-headline-lg text-primary">Initiate <span class="text-[#CCFF00]">Handshake</span></h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Ready to discuss your next technical challenge?</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant p-stack-md md:p-stack-lg rounded-xl">
+          <form class="space-y-stack-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+              <div>
+                <label class="block font-code-md text-code-md text-secondary-container mb-stack-xs lowercase">&gt; name</label>
+                <input class="w-full bg-[#0F0F12] border border-[#1F1F23] rounded p-stack-sm text-on-surface focus:ring-1 focus:ring-[#CCFF00] focus:border-[#CCFF00] transition-all outline-none" placeholder="John Doe" type="text" />
+              </div>
+              <div>
+                <label class="block font-code-md text-code-md text-secondary-container mb-stack-xs lowercase">&gt; email</label>
+                <input class="w-full bg-[#0F0F12] border border-[#1F1F23] rounded p-stack-sm text-on-surface focus:ring-1 focus:ring-[#CCFF00] focus:border-[#CCFF00] transition-all outline-none" placeholder="john@example.com" type="email" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-code-md text-code-md text-secondary-container mb-stack-xs lowercase">&gt; payload</label>
+              <textarea class="w-full bg-[#0F0F12] border border-[#1F1F23] rounded p-stack-sm text-on-surface focus:ring-1 focus:ring-[#CCFF00] focus:border-[#CCFF00] transition-all outline-none" placeholder="Tell me about your project..." rows="4"></textarea>
+            </div>
+            <button class="w-full bg-[#CCFF00] text-[#0A0A0B] py-stack-md rounded font-headline-md text-headline-md cyber-glow hover:bg-white transition-colors uppercase tracking-widest" type="submit">
+              Send Transmission
+            </button>
+          </form>
+          <div class="mt-stack-lg pt-stack-md border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-stack-md">
+            <div class="flex gap-stack-md">
+              <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-code-md text-code-md flex items-center gap-base" href="https://github.com/syihab-zuhri">
+                <span class="material-symbols-outlined text-[18px]">terminal</span> GitHub
+              </a>
+              <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-code-md text-code-md flex items-center gap-base" href="#">
+                <span class="material-symbols-outlined text-[18px]">account_circle</span> LinkedIn
+              </a>
+              <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-code-md text-code-md flex items-center gap-base" href="#">
+                <span class="material-symbols-outlined text-[18px]">share</span> Twitter
+              </a>
+            </div>
+            <div class="text-on-surface-variant font-code-md text-code-md opacity-50">
+              status: LISTENING_FOR_SIGNAL
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary-container/5 rounded-full blur-[100px] pointer-events-none"></div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-stack-lg">
+    <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-stack-md">
+      <div class="font-headline-md text-headline-md text-primary opacity-80">DevPortfolio v1.0</div>
+      <div class="font-body-md text-body-md text-on-surface-variant">&copy; 2024 Engineered by Syihab Zuhri. Built with Precision.</div>
+      <div class="flex gap-stack-md">
+        <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="https://github.com/syihab-zuhri">GitHub</a>
+        <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="https://linkedin.com/in/syihab-zuhri">LinkedIn</a>
+        <a class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-sm text-label-sm" href="https://github.com/syihab-zuhri/devportfolio">Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll-triggered fade-in
+    function animateOnScroll(selector, opts) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            applyAnimation(entry.target, opts);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      observer.observe(el);
+    }
+
+    function applyAnimation(el, opts) {
+      el.style.opacity = '0';
+      el.style.transform = `translateY(${opts.offsetY || 30}px)`;
+      setTimeout(() => {
+        el.style.transition = `all ${opts.duration || 0.6}s ${opts.ease || 'ease-out'}`;
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, opts.delay || 0);
+    }
+
+    function staggerChildren(selector, opts) {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        const delay = (opts.delay || 0) + i * (opts.staggerDelay || 100);
+        el.style.opacity = '0';
+        el.style.transform = `translateY(${opts.offsetY || 30}px)`;
+        setTimeout(() => {
+          el.style.transition = `all ${opts.duration || 0.6}s ${opts.ease || 'ease-out'}`;
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, delay);
+      });
+    }
+
+    // Counter animation (0 → target) with easeOut curve
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const format = el.dataset.format;
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function formatValue(val) {
+        if (format === 'compact') {
+          if (target >= 1000000) return (val / 1000000).toFixed(val < target ? 1 : 0) + 'M';
+          if (target >= 1000) return (val / 1000).toFixed(0) + 'K';
+        }
+        return Math.floor(val);
+      }
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutQuart(progress);
+        const currentValue = easedProgress * target;
+
+        el.textContent = formatValue(currentValue) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function initCounters() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.dataset.animated) {
+            animateCounter(entry.target);
+            entry.target.dataset.animated = 'true';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('.counter').forEach(c => observer.observe(c));
+    }
+
+    // Active link highlighting on scroll
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        const scrollY = window.pageYOffset;
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.offsetHeight;
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('text-secondary-container', 'font-bold', 'border-b-2', 'border-secondary-container');
+          link.classList.add('text-on-surface-variant');
+          if (link.getAttribute('data-section') === current) {
+            link.classList.remove('text-on-surface-variant');
+            link.classList.add('text-secondary-container', 'font-bold', 'border-b-2', 'border-secondary-container');
+          }
+        });
+      });
+    }
+
+    // Hero entrance animation
+    function animateHero(selector, transform, delay) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      el.style.opacity = '0';
+      el.style.transform = transform;
+      setTimeout(() => {
+        el.style.transition = 'all 0.8s ease-out';
+        el.style.opacity = '1';
+        el.style.transform = transform.includes('scale') ? 'scale(1)' : 'translateY(0)';
+      }, delay);
+    }
+
+    // Init all animations on load
+    window.addEventListener('load', () => {
+      // Hero
+      animateHero('#home h1', 'translateY(40px)', 100);
+      animateHero('#home p', 'translateY(20px)', 300);
+      animateHero('#home .flex-wrap', 'translateY(20px)', 500);
+      animateHero('#home img', 'scale(0.95)', 200);
+
+      // About
+      animateOnScroll('#about h2', { duration: 0.8, offsetY: 50 });
+      staggerChildren('#about p', { duration: 0.8, offsetY: 30, delay: 200, staggerDelay: 100 });
+      staggerChildren('#about .stat-card', { duration: 0.6, offsetY: 40, delay: 400, staggerDelay: 150 });
+      initCounters();
+      initScrollSpy();
+
+      // Skills
+      animateOnScroll('#skills h2', { duration: 0.6, offsetY: 30 });
+
+      // Projects
+      animateOnScroll('#projects h2', { duration: 0.6, offsetY: 30 });
+      staggerChildren('#projects .grid > div', { duration: 0.6, offsetY: 50, delay: 200, staggerDelay: 150 });
+
+      // Contact
+      animateOnScroll('#contact h2', { duration: 0.6, offsetY: 20 });
+      animateOnScroll('#contact form', { duration: 0.8, offsetY: 30, delay: 200 });
+
+      // Project card hover lift
+      document.querySelectorAll('#projects .grid > div').forEach(card => {
+        card.addEventListener('mouseenter', function () {
+          this.style.transform = 'translateY(-10px)';
+          this.style.transition = 'all 0.3s ease-out';
+        });
+        card.addEventListener('mouseleave', function () {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
